@@ -10,13 +10,21 @@ class SavedOutfitSerializer(serializers.ModelSerializer):
         queryset=__import__('wardrobe.models', fromlist=['ClothingItem']).ClothingItem.objects.all(),
         source='items', required=False
     )
+    photo      = serializers.ImageField(required=False, allow_null=True)
+    photo_url  = serializers.SerializerMethodField()
     item_count = serializers.SerializerMethodField()
 
     class Meta:
         model  = SavedOutfit
-        fields = ('id', 'name', 'items', 'item_ids', 'notes',
+        fields = ('id', 'name', 'photo', 'photo_url', 'items', 'item_ids', 'notes',
                   'worn_on', 'item_count', 'created_at', 'updated_at')
         read_only_fields = ('id', 'created_at', 'updated_at')
+
+    def get_photo_url(self, obj):
+        request = self.context.get('request')
+        if obj.photo:
+            return request.build_absolute_uri(obj.photo.url) if request else obj.photo.url
+        return None
 
     def get_item_count(self, obj):
         return obj.items.count()

@@ -7,6 +7,7 @@ class SavedOutfit(models.Model):
     """A named collection of clothing items saved as an outfit."""
     user       = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='saved_outfits')
     name       = models.CharField(max_length=100)
+    photo      = models.ImageField(upload_to='outfits/', blank=True, null=True)
     items      = models.ManyToManyField(ClothingItem, blank=True, related_name='outfits')
     notes      = models.TextField(blank=True)
     worn_on    = models.DateField(null=True, blank=True)

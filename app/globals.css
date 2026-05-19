@@ -543,6 +543,7 @@ button {
 
 .button:hover,
 .button-ghost:hover,
+.icon-button:hover,
 .chip:hover,
 .nav-chip:hover,
 .back-button:hover {
@@ -551,6 +552,7 @@ button {
 
 .button:active,
 .button-ghost:active,
+.icon-button:active,
 .chip:active,
 .nav-chip:active,
 .back-button:active {
@@ -561,6 +563,27 @@ button {
     background: transparent;
     color: var(--sage);
     border: 1.5px solid rgba(15, 110, 86, .22);
+}
+
+.icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    border: 1px solid rgba(210, 203, 188, .9);
+    background: rgba(255, 255, 255, .92);
+    color: var(--text);
+    font-size: 16px;
+    padding: 0 10px;
+    cursor: pointer;
+    transition: transform 120ms ease, border-color 120ms ease, background 120ms ease;
+}
+
+.icon-button:hover {
+    border-color: rgba(15, 110, 86, .45);
+    background: rgba(255, 255, 255, .98);
 }
 
 .auth-error-banner {
@@ -622,7 +645,8 @@ button {
 
 .input,
 .textarea,
-.select {
+.select,
+.field-input {
     width: 100%;
     border-radius: 14px;
     border: 1px solid rgba(210, 203, 188, .9);
@@ -631,13 +655,26 @@ button {
     padding: 12px 14px;
     outline: none;
     transition: border-color 120ms ease, box-shadow 120ms ease;
+    min-height: 44px;
+    font: inherit;
 }
 
 .input:focus,
 .textarea:focus,
-.select:focus {
+.select:focus,
+.field-input:focus {
     border-color: rgba(15, 110, 86, .45);
     box-shadow: 0 0 0 4px rgba(15, 110, 86, .08);
+}
+
+input[type="search"].field-input {
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+input[type="search"].field-input::-webkit-search-decoration,
+input[type="search"].field-input::-webkit-search-cancel-button {
+    display: none;
 }
 
 .textarea {

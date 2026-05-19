@@ -45,7 +45,7 @@ export default function ThriftPage() {
                             </div>
                             <div className="card-body">
                                 <h4 className="card-title">{item.title}</h4>
-                                <p className="card-subtitle">{item.tags.slice(0, 3).map((tag) => tag.name).join(" · ") || "Tagged listing"}</p>
+                                <p className="card-subtitle">{(item.tags ?? []).slice(0, 3).map((tag) => tag.name).join(" · ") || "Tagged listing"}</p>
                                 <div className="card-foot"><span className="pill">Rs {item.asking_price}</span><span className="muted">{item.views_count} views</span></div>
                             </div>
                         </Link>

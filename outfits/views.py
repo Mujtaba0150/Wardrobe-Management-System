@@ -1,4 +1,5 @@
 from rest_framework import generics, status
+from rest_framework.parsers import MultiPartParser, FormParser, JSONParser
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from wardrobe.models import ClothingItem
@@ -9,6 +10,7 @@ from .serializers import SavedOutfitSerializer, SwipeSerializer
 
 class SavedOutfitListCreateView(generics.ListCreateAPIView):
     serializer_class = SavedOutfitSerializer
+    parser_classes = [MultiPartParser, FormParser, JSONParser]
 
     def get_queryset(self):
         return SavedOutfit.objects.filter(user=self.request.user).prefetch_related('items__tags')
@@ -19,6 +21,7 @@ class SavedOutfitListCreateView(generics.ListCreateAPIView):
 
 class SavedOutfitDetailView(generics.RetrieveUpdateDestroyAPIView):
     serializer_class = SavedOutfitSerializer
+    parser_classes = [MultiPartParser, FormParser, JSONParser]
 
     def get_queryset(self):
         return SavedOutfit.objects.filter(user=self.request.user)
